@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+.tmp-lzma/
+%SystemDrive%/
+reports/tmp_*
+.pytest_cache/
+*.zip

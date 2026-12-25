@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "name": "示例 · 4 无瑕",
+    "description": [
+      "组队预设：4 无瑕。数据为虚构示例。"
+    ],
+    "version": "1.0.0"
+  },
+  "refinement_profiles": {
+    "intact": {
+      "label": "完好",
+      "rarities": {
+        "common": 0.76,
+        "uncommon": 0.22,
+        "rare": 0.02
+      }
+    },
+    "exceptional": {
+      "label": "优良",
+      "rarities": {
+        "common": 0.7,
+        "uncommon": 0.26,
+        "rare": 0.04
+      }
+    },
+    "flawless": {
+      "label": "无瑕",
+      "rarities": {
+        "common": 0.6,
+        "uncommon": 0.34,
+        "rare": 0.06
+      }
+    },
+    "radiant": {
+      "label": "光辉",
+      "rarities": {
+        "common": 0.5,
+        "uncommon": 0.4,
+        "rare": 0.1
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "a1",
+      "name": "曙光·枪机"
+    },
+    {
+      "id": "a2",
+      "name": "曙光·枪托"
+    },
+    {
+      "id": "a3",
+      "name": "曙光·枪管"
+    },
+    {
+      "id": "b1",
+      "name": "夜枭·头部"
+    },
+    {
+      "id": "b2",
+      "name": "夜枭·机体"
+    },
+    {
+      "id": "b3",
+      "name": "夜枭·系统"
+    },
+    {
+      "id": "c1",
+      "name": "星屑·蓝图"
+    },
+    {
+      "id": "c2",
+      "name": "星屑·握把"
+    },
+    {
+      "id": "c3",
+      "name": "星屑·核心"
+    }
+  ],
+  "sets": [
+    {
+      "id": "A",
+      "name": "A · 曙光圣装",
+      "parts": [
+        {
+          "item": "a1",
+          "need": 1
+        },
+        {
+          "item": "a2",
+          "need": 1
+        },
+        {
+          "item": "a3",
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "B · 夜枭圣装",
+      "parts": [
+        {
+          "item": "b1",
+          "need": 1
+        },
+        {
+          "item": "b2",
+          "need": 1
+        },
+        {
+          "item": "b3",
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "C · 星屑圣装",
+      "parts": [
+        {
+          "item": "c1",
+          "need": 1
+        },
+        {
+          "item": "c2",
+          "need": 1
+        },
+        {
+          "item": "c3",
+          "need": 1
+        }
+      ]
+    }
+  ],
+  "relics": [
+    {
+      "id": "R1",
+      "name": "后纪 A1 遗物",
+      "drops": {
+        "common": [
+          "a1",
+          "b1",
+          "c1"
+        ],
+        "uncommon": [
+          "a2",
+          "c2"
+        ],
+        "rare": [
+          "a3"
+        ]
+      }
+    },
+    {
+      "id": "R2",
+      "name": "前纪 B2 遗物",
+      "drops": {
+        "common": [
+          "a2",
+          "b2",
+          "c2"
+        ],
+        "uncommon": [
+          "a3",
+          "b3"
+        ],
+        "rare": [
+          "c3"
+        ]
+      }
+    },
+    {
+      "id": "R3",
+      "name": "中纪 C3 遗物",
+      "drops": {
+        "common": [
+          "a3",
+          "b3",
+          "c3"
+        ],
+        "uncommon": [
+          "a1",
+          "b1"
+        ],
+        "rare": [
+          "b2"
+        ]
+      }
+    },
+    {
+      "id": "R4",
+      "name": "古纪 D4 遗物",
+      "drops": {
+        "common": [
+          "a1",
+          "a2",
+          "c1"
+        ],
+        "uncommon": [
+          "b1",
+          "c2"
+        ],
+        "rare": [
+          "b3"
+        ]
+      }
+    },
+    {
+      "id": "R5",
+      "name": "后纪 E5 遗物",
+      "drops": {
+        "common": [
+          "a2",
+          "a3",
+          "b1"
+        ],
+        "uncommon": [
+          "b2",
+          "c2"
+        ],
+        "rare": [
+          "c3"
+        ]
+      }
+    },
+    {
+      "id": "R6",
+      "name": "中纪 F6 遗物",
+      "drops": {
+        "common": [
+          "a3",
+          "b2",
+          "c3"
+        ],
+        "uncommon": [
+          "a1",
+          "b3"
+        ],
+        "rare": [
+          "a2"
+        ]
+      }
+    }
+  ],
+  "goals": {
+    "A": 2,
+    "B": 1
+  },
+  "side_goals": [],
+  "team": {
+    "common": "4_flawless",
+    "uncommon": "4_flawless",
+    "rare": "4_flawless"
+  },
+  "budget": {
+    "value": 1000
+  },
+  "backfill": {
+    "enabled": false,
+    "max_depth": 2,
+    "max_sets_per_set": 10,
+    "min_existing_parts": 1,
+    "max_missing_parts": 4,
+    "max_budget_ratio": 0.9,
+    "priorities": {
+      "C": 5
+    },
+    "allow_new_candidates": true
+  },
+  "simulation": {
+    "trials": 25000,
+    "quantiles": [
+      0.5,
+      0.9,
+      0.95,
+      0.99
+    ]
+  },
+  "pricing": {
+    "enabled": false,
+    "junk_price": 0.0
+  }
+}

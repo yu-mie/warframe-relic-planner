@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://relic-planner.local/schema/config.schema.json",
+  "title": "Warframe Relic Planner 配置",
+  "description": "虚空遗物 · 有界递归蒙特卡洛规划器的输入配置（预算上限仅表示用户希望投入的遗物数量上限；每轮 4 份奖励中只能选择 1 份）。运行时还会进行比本 Schema 更严格的可达性检查（见 relic_planner/config.py）。",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "items",
+    "sets",
+    "relics",
+    "goals",
+    "team",
+    "budget"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "refinement_profiles": {
+      "type": "object",
+      "description": "精炼度概率表：key 为 intact / exceptional / flawless / radiant 或自定义；每个稀有度概率之和必须为 1。",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "rarities"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "rarities": {
+            "type": "object",
+            "required": [
+              "common",
+              "uncommon",
+              "rare"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "common": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "uncommon": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "rare": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "platinum": {
+            "type": "number",
+            "minimum": 0,
+            "description": "可选价格（价格模块默认关闭）"
+          },
+          "junk": {
+            "type": "boolean",
+            "default": false,
+            "description": "可选；true 表示填充物/垃圾奖励（例如 Forma 蓝图）：不作为副产物补齐目标，且在存在其它奖励时不会被选择"
+          },
+          "junk_score": {
+            "type": "number",
+            "default": -1,
+            "description": "可选；junk 物品的奖励评分（不填默认 -1，Forma 蓝图设为 -2）"
+          }
+        }
+      }
+    },
+    "sets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "parts"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "item"
+              ],
+              "properties": {
+                "item": {
+                  "type": "string"
+                },
+                "need": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "default": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "drops"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "platinum": {
+            "type": "number",
+            "minimum": 0,
+            "description": "可选遗物价格（价格模块默认关闭）"
+          },
+          "drops": {
+            "type": "object",
+            "description": "按稀有度分组的掉落池；同一稀有度内均匀分配该稀有度概率。同一遗物内物品不得重复。",
+            "properties": {
+              "common": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "uncommon": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rare": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "goals": {
+      "type": "object",
+      "description": "主目标：{套装 id: 目标套数下限}。未列出的套装是副产物候选。",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "team": {
+      "type": "object",
+      "required": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "description": "按目标奖励稀有度分别设置组队构成（4 名玩家同开一个遗物，只选择精炼组合；遗物由模拟器自动选择）",
+      "properties": {
+        "common": {
+          "type": "string",
+          "enum": [
+            "4_radiant",
+            "2_radiant_2_intact",
+            "2_radiant_2_junk",
+            "4_flawless",
+            "4_intact",
+            "2_intact_2_junk"
+          ],
+          "default": "4_intact",
+          "description": "开常见奖励时的 4 人精炼组合（不建议 4 光辉）"
+        },
+        "uncommon": {
+          "type": "string",
+          "enum": [
+            "4_radiant",
+            "2_radiant_2_intact",
+            "2_radiant_2_junk",
+            "4_flawless",
+            "4_intact",
+            "2_intact_2_junk"
+          ],
+          "default": "4_radiant"
+        },
+        "rare": {
+          "type": "string",
+          "enum": [
+            "4_radiant",
+            "2_radiant_2_intact",
+            "2_radiant_2_junk",
+            "4_flawless",
+            "4_intact",
+            "2_intact_2_junk"
+          ],
+          "default": "4_radiant"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 160,
+          "description": "每位玩家希望投入的遗物数量上限（每轮 4 名玩家各消耗 1 个，全队 4 个/轮；最大开箱轮数 = 该值）"
+        }
+      }
+    },
+    "backfill": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 1
+        },
+        "max_sets_per_set": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 1
+        },
+        "min_existing_parts": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "max_missing_parts": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 99
+        },
+        "max_budget_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "default": 1
+        },
+        "priorities": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": -99,
+            "maximum": 99
+          }
+        },
+        "allow_new_candidates": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "simulation": {
+      "type": "object",
+      "properties": {
+        "trials": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "default": 20000
+        },
+        "quantiles": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "exclusiveMaximum": 1
+          },
+          "default": [
+            0.5,
+            0.9,
+            0.95,
+            0.99
+          ]
+        }
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "junk_price": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    "side_goals": {
+      "type": "array",
+      "default": [],
+      "description": "用户指定的副目标套装 id 列表；无数量限制；对应部件出现时优先选择（优先级低于主目标、高于普通副产物），并可作为副产物补齐候选优先处理",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

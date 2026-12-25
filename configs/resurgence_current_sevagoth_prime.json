@@ -1,0 +1,514 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "name": "当期 · Sevagoth Prime",
+    "description": "Sevagoth Prime & Hydroid Prime｜2026-11-27 03:00 至 2027-01-08 03:20｜worldState.php · PrimeVaultTraders（已核对）",
+    "version": "1.0.0"
+  },
+  "refinement_profiles": {
+    "intact": {
+      "label": "完好",
+      "rarities": {
+        "common": 0.76,
+        "uncommon": 0.22,
+        "rare": 0.02
+      }
+    },
+    "exceptional": {
+      "label": "优良",
+      "rarities": {
+        "common": 0.7,
+        "uncommon": 0.26,
+        "rare": 0.04
+      }
+    },
+    "flawless": {
+      "label": "无瑕",
+      "rarities": {
+        "common": 0.6,
+        "uncommon": 0.34,
+        "rare": 0.06
+      }
+    },
+    "radiant": {
+      "label": "光辉",
+      "rarities": {
+        "common": 0.5,
+        "uncommon": 0.4,
+        "rare": 0.1
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "sevagoth_prime_blueprint",
+      "name": "Sevagoth Prime 蓝图"
+    },
+    {
+      "id": "sevagoth_prime_chassis_blueprint",
+      "name": "Sevagoth Prime 机体"
+    },
+    {
+      "id": "sevagoth_prime_neuroptics_blueprint",
+      "name": "Sevagoth Prime 头部神经光元"
+    },
+    {
+      "id": "sevagoth_prime_systems_blueprint",
+      "name": "Sevagoth Prime 系统"
+    },
+    {
+      "id": "epitaph_prime_blueprint",
+      "name": "葬铭 Prime 蓝图"
+    },
+    {
+      "id": "epitaph_prime_barrel",
+      "name": "葬铭 Prime 枪管"
+    },
+    {
+      "id": "epitaph_prime_receiver",
+      "name": "葬铭 Prime 枪机"
+    },
+    {
+      "id": "nautilus_prime_blueprint",
+      "name": "鹦鹉螺 Prime 蓝图"
+    },
+    {
+      "id": "nautilus_prime_systems",
+      "name": "鹦鹉螺 Prime 系统"
+    },
+    {
+      "id": "nautilus_prime_carapace",
+      "name": "鹦鹉螺 Prime 外壳"
+    },
+    {
+      "id": "nautilus_prime_cerebrum",
+      "name": "鹦鹉螺 Prime 头部"
+    },
+    {
+      "id": "hydroid_prime_blueprint",
+      "name": "Hydroid Prime 蓝图"
+    },
+    {
+      "id": "hydroid_prime_systems_blueprint",
+      "name": "Hydroid Prime 系统"
+    },
+    {
+      "id": "hydroid_prime_neuroptics_blueprint",
+      "name": "Hydroid Prime 头部神经光元"
+    },
+    {
+      "id": "hydroid_prime_chassis_blueprint",
+      "name": "Hydroid Prime 机体"
+    },
+    {
+      "id": "nami_skyla_prime_blueprint",
+      "name": "海波斯库拉对剑 Prime 蓝图"
+    },
+    {
+      "id": "nami_skyla_prime_handle",
+      "name": "海波斯库拉对剑 Prime 握柄"
+    },
+    {
+      "id": "nami_skyla_prime_blade",
+      "name": "海波斯库拉对剑 Prime 刀刃"
+    },
+    {
+      "id": "ballistica_prime_blueprint",
+      "name": "布里斯提卡 Prime 蓝图"
+    },
+    {
+      "id": "ballistica_prime_lower_limb",
+      "name": "布里斯提卡 Prime 下弓臂"
+    },
+    {
+      "id": "ballistica_prime_string",
+      "name": "布里斯提卡 Prime 弓弦"
+    },
+    {
+      "id": "ballistica_prime_upper_limb",
+      "name": "布里斯提卡 Prime 上弓臂"
+    },
+    {
+      "id": "ballistica_prime_receiver",
+      "name": "布里斯提卡 Prime 枪机"
+    },
+    {
+      "id": "burston_prime_blueprint",
+      "name": "伯斯顿 Prime 蓝图",
+      "junk": true
+    },
+    {
+      "id": "burston_prime_receiver",
+      "name": "伯斯顿 Prime 枪机",
+      "junk": true
+    },
+    {
+      "id": "burston_prime_barrel",
+      "name": "伯斯顿 Prime 枪管",
+      "junk": true
+    },
+    {
+      "id": "burston_prime_stock",
+      "name": "伯斯顿 Prime 枪托",
+      "junk": true
+    },
+    {
+      "id": "bronco_prime_blueprint",
+      "name": "野马 Prime 蓝图",
+      "junk": true
+    },
+    {
+      "id": "bronco_prime_receiver",
+      "name": "野马 Prime 枪机",
+      "junk": true
+    },
+    {
+      "id": "bronco_prime_barrel",
+      "name": "野马 Prime 枪管",
+      "junk": true
+    },
+    {
+      "id": "forma_blueprint",
+      "name": "Forma 蓝图",
+      "junk": true,
+      "junk_score": -2
+    }
+  ],
+  "sets": [
+    {
+      "id": "sevagoth_prime",
+      "name": "Sevagoth Prime",
+      "parts": [
+        {
+          "item": "sevagoth_prime_blueprint",
+          "need": 1
+        },
+        {
+          "item": "sevagoth_prime_chassis_blueprint",
+          "need": 1
+        },
+        {
+          "item": "sevagoth_prime_neuroptics_blueprint",
+          "need": 1
+        },
+        {
+          "item": "sevagoth_prime_systems_blueprint",
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "epitaph_prime",
+      "name": "葬铭 Prime",
+      "parts": [
+        {
+          "item": "epitaph_prime_blueprint",
+          "need": 1
+        },
+        {
+          "item": "epitaph_prime_barrel",
+          "need": 1
+        },
+        {
+          "item": "epitaph_prime_receiver",
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "nautilus_prime",
+      "name": "鹦鹉螺 Prime",
+      "parts": [
+        {
+          "item": "nautilus_prime_blueprint",
+          "need": 1
+        },
+        {
+          "item": "nautilus_prime_systems",
+          "need": 1
+        },
+        {
+          "item": "nautilus_prime_carapace",
+          "need": 1
+        },
+        {
+          "item": "nautilus_prime_cerebrum",
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "hydroid_prime",
+      "name": "Hydroid Prime",
+      "parts": [
+        {
+          "item": "hydroid_prime_blueprint",
+          "need": 1
+        },
+        {
+          "item": "hydroid_prime_systems_blueprint",
+          "need": 1
+        },
+        {
+          "item": "hydroid_prime_neuroptics_blueprint",
+          "need": 1
+        },
+        {
+          "item": "hydroid_prime_chassis_blueprint",
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "nami_skyla_prime",
+      "name": "海波斯库拉对剑 Prime",
+      "parts": [
+        {
+          "item": "nami_skyla_prime_blueprint",
+          "need": 1
+        },
+        {
+          "item": "nami_skyla_prime_handle",
+          "need": 1
+        },
+        {
+          "item": "nami_skyla_prime_blade",
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "ballistica_prime",
+      "name": "布里斯提卡 Prime",
+      "parts": [
+        {
+          "item": "ballistica_prime_blueprint",
+          "need": 1
+        },
+        {
+          "item": "ballistica_prime_lower_limb",
+          "need": 1
+        },
+        {
+          "item": "ballistica_prime_string",
+          "need": 1
+        },
+        {
+          "item": "ballistica_prime_upper_limb",
+          "need": 1
+        },
+        {
+          "item": "ballistica_prime_receiver",
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "burston_prime",
+      "name": "伯斯顿 Prime",
+      "parts": [
+        {
+          "item": "burston_prime_blueprint",
+          "need": 1
+        },
+        {
+          "item": "burston_prime_receiver",
+          "need": 1
+        },
+        {
+          "item": "burston_prime_barrel",
+          "need": 1
+        },
+        {
+          "item": "burston_prime_stock",
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "bronco_prime",
+      "name": "野马 Prime",
+      "parts": [
+        {
+          "item": "bronco_prime_blueprint",
+          "need": 1
+        },
+        {
+          "item": "bronco_prime_receiver",
+          "need": 1
+        },
+        {
+          "item": "bronco_prime_barrel",
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "forma",
+      "name": "Forma",
+      "parts": [
+        {
+          "item": "forma_blueprint",
+          "need": 1
+        }
+      ]
+    }
+  ],
+  "relics": [
+    {
+      "id": "relic_lith_s20",
+      "base": "Lith S20",
+      "name": "古纪 S20 遗物",
+      "drops": {
+        "common": [
+          "ballistica_prime_lower_limb",
+          "bronco_prime_receiver",
+          "forma_blueprint"
+        ],
+        "uncommon": [
+          "sevagoth_prime_blueprint",
+          "epitaph_prime_barrel"
+        ],
+        "rare": [
+          "sevagoth_prime_chassis_blueprint"
+        ]
+      }
+    },
+    {
+      "id": "relic_meso_e8",
+      "base": "Meso E8",
+      "name": "前纪 E8 遗物",
+      "drops": {
+        "common": [
+          "sevagoth_prime_neuroptics_blueprint",
+          "nami_skyla_prime_blueprint",
+          "forma_blueprint"
+        ],
+        "uncommon": [
+          "nautilus_prime_systems",
+          "hydroid_prime_blueprint"
+        ],
+        "rare": [
+          "epitaph_prime_receiver"
+        ]
+      }
+    },
+    {
+      "id": "relic_neo_h5",
+      "base": "Neo H5",
+      "name": "中纪 H5 遗物",
+      "drops": {
+        "common": [
+          "epitaph_prime_blueprint",
+          "burston_prime_receiver",
+          "forma_blueprint"
+        ],
+        "uncommon": [
+          "ballistica_prime_string",
+          "ballistica_prime_upper_limb"
+        ],
+        "rare": [
+          "hydroid_prime_systems_blueprint"
+        ]
+      }
+    },
+    {
+      "id": "relic_neo_n25",
+      "base": "Neo N25",
+      "name": "中纪 N25 遗物",
+      "drops": {
+        "common": [
+          "sevagoth_prime_systems_blueprint",
+          "burston_prime_blueprint",
+          "forma_blueprint"
+        ],
+        "uncommon": [
+          "hydroid_prime_neuroptics_blueprint",
+          "ballistica_prime_receiver"
+        ],
+        "rare": [
+          "nautilus_prime_blueprint"
+        ]
+      }
+    },
+    {
+      "id": "relic_axi_b10",
+      "base": "Axi B10",
+      "name": "后纪 B10 遗物",
+      "drops": {
+        "common": [
+          "nautilus_prime_carapace",
+          "burston_prime_stock",
+          "forma_blueprint"
+        ],
+        "uncommon": [
+          "nami_skyla_prime_handle",
+          "burston_prime_barrel"
+        ],
+        "rare": [
+          "ballistica_prime_blueprint"
+        ]
+      }
+    },
+    {
+      "id": "relic_axi_n14",
+      "base": "Axi N14",
+      "name": "后纪 N14 遗物",
+      "drops": {
+        "common": [
+          "hydroid_prime_chassis_blueprint",
+          "bronco_prime_blueprint",
+          "forma_blueprint"
+        ],
+        "uncommon": [
+          "nami_skyla_prime_blade",
+          "bronco_prime_barrel"
+        ],
+        "rare": [
+          "nautilus_prime_cerebrum"
+        ]
+      }
+    }
+  ],
+  "goals": {
+    "sevagoth_prime": 1
+  },
+  "side_goals": [],
+  "team": {
+    "common": "4_intact",
+    "uncommon": "4_radiant",
+    "rare": "4_radiant"
+  },
+  "budget": {
+    "value": 1000
+  },
+  "backfill": {
+    "enabled": false,
+    "max_depth": 2,
+    "max_sets_per_set": 10,
+    "min_existing_parts": 2,
+    "max_missing_parts": 2,
+    "max_budget_ratio": 0.8,
+    "priorities": {
+      "epitaph_prime": 5,
+      "nautilus_prime": 5,
+      "hydroid_prime": 5,
+      "nami_skyla_prime": 5,
+      "ballistica_prime": 5
+    },
+    "allow_new_candidates": false
+  },
+  "simulation": {
+    "trials": 25000,
+    "quantiles": [
+      0.5,
+      0.9,
+      0.95,
+      0.99
+    ]
+  },
+  "pricing": {
+    "enabled": false,
+    "junk_price": 0.0
+  }
+}

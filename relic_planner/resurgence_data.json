@@ -1,0 +1,2327 @@
+{
+  "generated_at": "2026-12-23T14:09:04+00:00",
+  "sources": {
+    "world_state": {
+      "url": "https://api.warframe.com/cdn/worldState.php",
+      "desc": "核对当期 Prime 重生内容（PrimeVaultTraders Manifest / Activation / Expiry）"
+    },
+    "news_zh": {
+      "url": "https://www.warframe.com/zh-hans/news/prime-resurgence-new-years-event-2027",
+      "title": "2027 Prime 重生新年活动",
+      "posted": "2026-12-22 14:01:00"
+    },
+    "news_en": {
+      "url": "https://www.warframe.com/en/news/prime-resurgence-new-years-event-2027"
+    },
+    "drop_tables": {
+      "url": "https://www.warframe.com/droptables",
+      "desc": "Warframe 官方掉落表（Relics）"
+    }
+  },
+  "periods": {
+    "current": {
+      "id": "current",
+      "badge": "当期",
+      "title": "Sevagoth Prime & Hydroid Prime",
+      "subtitle": "Prime 重生 · 当前轮换",
+      "start_utc": "2026-11-26T19:00:00+00:00",
+      "end_utc": "2027-01-07T19:20:00+00:00",
+      "start_local": "2026-11-27 03:00",
+      "end_local": "2027-01-08 03:20",
+      "source": "worldState.php · PrimeVaultTraders（已核对）",
+      "notes": [
+        "当期内容通过官方 worldState.php 的 PrimeVaultTraders 清单与到期时间核对。",
+        "遗物池与奖励来自 Warframe 官方掉落表；遗物名称采用官方中文译名。"
+      ],
+      "featured_frames": [
+        {
+          "id": "sevagoth_prime",
+          "en": "Sevagoth Prime",
+          "zh": "Sevagoth Prime"
+        },
+        {
+          "id": "hydroid_prime",
+          "en": "Hydroid Prime",
+          "zh": "Hydroid Prime"
+        }
+      ],
+      "featured_set_ids": [
+        "sevagoth_prime",
+        "epitaph_prime",
+        "nautilus_prime",
+        "hydroid_prime",
+        "nami_skyla_prime",
+        "ballistica_prime"
+      ],
+      "relics": [
+        {
+          "id": "relic_lith_s20",
+          "base": "Lith S20",
+          "name": "古纪 S20 遗物",
+          "drops": {
+            "common": [
+              "ballistica_prime_lower_limb",
+              "bronco_prime_receiver",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "sevagoth_prime_blueprint",
+              "epitaph_prime_barrel"
+            ],
+            "rare": [
+              "sevagoth_prime_chassis_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_meso_e8",
+          "base": "Meso E8",
+          "name": "前纪 E8 遗物",
+          "drops": {
+            "common": [
+              "sevagoth_prime_neuroptics_blueprint",
+              "nami_skyla_prime_blueprint",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "nautilus_prime_systems",
+              "hydroid_prime_blueprint"
+            ],
+            "rare": [
+              "epitaph_prime_receiver"
+            ]
+          }
+        },
+        {
+          "id": "relic_neo_h5",
+          "base": "Neo H5",
+          "name": "中纪 H5 遗物",
+          "drops": {
+            "common": [
+              "epitaph_prime_blueprint",
+              "burston_prime_receiver",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "ballistica_prime_string",
+              "ballistica_prime_upper_limb"
+            ],
+            "rare": [
+              "hydroid_prime_systems_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_neo_n25",
+          "base": "Neo N25",
+          "name": "中纪 N25 遗物",
+          "drops": {
+            "common": [
+              "sevagoth_prime_systems_blueprint",
+              "burston_prime_blueprint",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "hydroid_prime_neuroptics_blueprint",
+              "ballistica_prime_receiver"
+            ],
+            "rare": [
+              "nautilus_prime_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_axi_b10",
+          "base": "Axi B10",
+          "name": "后纪 B10 遗物",
+          "drops": {
+            "common": [
+              "nautilus_prime_carapace",
+              "burston_prime_stock",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "nami_skyla_prime_handle",
+              "burston_prime_barrel"
+            ],
+            "rare": [
+              "ballistica_prime_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_axi_n14",
+          "base": "Axi N14",
+          "name": "后纪 N14 遗物",
+          "drops": {
+            "common": [
+              "hydroid_prime_chassis_blueprint",
+              "bronco_prime_blueprint",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "nami_skyla_prime_blade",
+              "bronco_prime_barrel"
+            ],
+            "rare": [
+              "nautilus_prime_cerebrum"
+            ]
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "sevagoth_prime_blueprint",
+          "name": "Sevagoth Prime 蓝图"
+        },
+        {
+          "id": "sevagoth_prime_chassis_blueprint",
+          "name": "Sevagoth Prime 机体"
+        },
+        {
+          "id": "sevagoth_prime_neuroptics_blueprint",
+          "name": "Sevagoth Prime 头部神经光元"
+        },
+        {
+          "id": "sevagoth_prime_systems_blueprint",
+          "name": "Sevagoth Prime 系统"
+        },
+        {
+          "id": "epitaph_prime_blueprint",
+          "name": "葬铭 Prime 蓝图"
+        },
+        {
+          "id": "epitaph_prime_barrel",
+          "name": "葬铭 Prime 枪管"
+        },
+        {
+          "id": "epitaph_prime_receiver",
+          "name": "葬铭 Prime 枪机"
+        },
+        {
+          "id": "nautilus_prime_blueprint",
+          "name": "鹦鹉螺 Prime 蓝图"
+        },
+        {
+          "id": "nautilus_prime_systems",
+          "name": "鹦鹉螺 Prime 系统"
+        },
+        {
+          "id": "nautilus_prime_carapace",
+          "name": "鹦鹉螺 Prime 外壳"
+        },
+        {
+          "id": "nautilus_prime_cerebrum",
+          "name": "鹦鹉螺 Prime 头部"
+        },
+        {
+          "id": "hydroid_prime_blueprint",
+          "name": "Hydroid Prime 蓝图"
+        },
+        {
+          "id": "hydroid_prime_systems_blueprint",
+          "name": "Hydroid Prime 系统"
+        },
+        {
+          "id": "hydroid_prime_neuroptics_blueprint",
+          "name": "Hydroid Prime 头部神经光元"
+        },
+        {
+          "id": "hydroid_prime_chassis_blueprint",
+          "name": "Hydroid Prime 机体"
+        },
+        {
+          "id": "nami_skyla_prime_blueprint",
+          "name": "海波斯库拉对剑 Prime 蓝图"
+        },
+        {
+          "id": "nami_skyla_prime_handle",
+          "name": "海波斯库拉对剑 Prime 握柄"
+        },
+        {
+          "id": "nami_skyla_prime_blade",
+          "name": "海波斯库拉对剑 Prime 刀刃"
+        },
+        {
+          "id": "ballistica_prime_blueprint",
+          "name": "布里斯提卡 Prime 蓝图"
+        },
+        {
+          "id": "ballistica_prime_lower_limb",
+          "name": "布里斯提卡 Prime 下弓臂"
+        },
+        {
+          "id": "ballistica_prime_string",
+          "name": "布里斯提卡 Prime 弓弦"
+        },
+        {
+          "id": "ballistica_prime_upper_limb",
+          "name": "布里斯提卡 Prime 上弓臂"
+        },
+        {
+          "id": "ballistica_prime_receiver",
+          "name": "布里斯提卡 Prime 枪机"
+        },
+        {
+          "id": "burston_prime_blueprint",
+          "name": "伯斯顿 Prime 蓝图",
+          "junk": true
+        },
+        {
+          "id": "burston_prime_receiver",
+          "name": "伯斯顿 Prime 枪机",
+          "junk": true
+        },
+        {
+          "id": "burston_prime_barrel",
+          "name": "伯斯顿 Prime 枪管",
+          "junk": true
+        },
+        {
+          "id": "burston_prime_stock",
+          "name": "伯斯顿 Prime 枪托",
+          "junk": true
+        },
+        {
+          "id": "bronco_prime_blueprint",
+          "name": "野马 Prime 蓝图",
+          "junk": true
+        },
+        {
+          "id": "bronco_prime_receiver",
+          "name": "野马 Prime 枪机",
+          "junk": true
+        },
+        {
+          "id": "bronco_prime_barrel",
+          "name": "野马 Prime 枪管",
+          "junk": true
+        },
+        {
+          "id": "forma_blueprint",
+          "name": "Forma 蓝图",
+          "junk": true,
+          "junk_score": -2
+        }
+      ],
+      "sets": [
+        {
+          "id": "sevagoth_prime",
+          "name": "Sevagoth Prime",
+          "parts": [
+            {
+              "item": "sevagoth_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "sevagoth_prime_chassis_blueprint",
+              "need": 1
+            },
+            {
+              "item": "sevagoth_prime_neuroptics_blueprint",
+              "need": 1
+            },
+            {
+              "item": "sevagoth_prime_systems_blueprint",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "epitaph_prime",
+          "name": "葬铭 Prime",
+          "parts": [
+            {
+              "item": "epitaph_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "epitaph_prime_barrel",
+              "need": 1
+            },
+            {
+              "item": "epitaph_prime_receiver",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "nautilus_prime",
+          "name": "鹦鹉螺 Prime",
+          "parts": [
+            {
+              "item": "nautilus_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "nautilus_prime_systems",
+              "need": 1
+            },
+            {
+              "item": "nautilus_prime_carapace",
+              "need": 1
+            },
+            {
+              "item": "nautilus_prime_cerebrum",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "hydroid_prime",
+          "name": "Hydroid Prime",
+          "parts": [
+            {
+              "item": "hydroid_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "hydroid_prime_systems_blueprint",
+              "need": 1
+            },
+            {
+              "item": "hydroid_prime_neuroptics_blueprint",
+              "need": 1
+            },
+            {
+              "item": "hydroid_prime_chassis_blueprint",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "nami_skyla_prime",
+          "name": "海波斯库拉对剑 Prime",
+          "parts": [
+            {
+              "item": "nami_skyla_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "nami_skyla_prime_handle",
+              "need": 1
+            },
+            {
+              "item": "nami_skyla_prime_blade",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "ballistica_prime",
+          "name": "布里斯提卡 Prime",
+          "parts": [
+            {
+              "item": "ballistica_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "ballistica_prime_lower_limb",
+              "need": 1
+            },
+            {
+              "item": "ballistica_prime_string",
+              "need": 1
+            },
+            {
+              "item": "ballistica_prime_upper_limb",
+              "need": 1
+            },
+            {
+              "item": "ballistica_prime_receiver",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "burston_prime",
+          "name": "伯斯顿 Prime",
+          "parts": [
+            {
+              "item": "burston_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "burston_prime_receiver",
+              "need": 1
+            },
+            {
+              "item": "burston_prime_barrel",
+              "need": 1
+            },
+            {
+              "item": "burston_prime_stock",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "bronco_prime",
+          "name": "野马 Prime",
+          "parts": [
+            {
+              "item": "bronco_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "bronco_prime_receiver",
+              "need": 1
+            },
+            {
+              "item": "bronco_prime_barrel",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "forma",
+          "name": "Forma",
+          "parts": [
+            {
+              "item": "forma_blueprint",
+              "need": 1
+            }
+          ]
+        }
+      ]
+    },
+    "next": {
+      "id": "next",
+      "badge": "下一期",
+      "title": "2027 Prime 重生新年活动",
+      "subtitle": "Limbo Prime / Trinity Prime / Atlas Prime / Vauban Prime / Gauss Prime / Grendel Prime / Chroma Prime / Zephyr Prime",
+      "start_utc": "2027-01-07T19:00:00+00:00",
+      "end_utc": "2027-02-04T19:00:00+00:00",
+      "start_local": "2027-01-08 03:00",
+      "end_local": "2027-02-05 03:00",
+      "source": "官方新闻「2027 Prime 重生新年活动」+ 官方掉落表反推",
+      "notes": [
+        "下一期战甲来自官方新闻页（美东时间 1 月 7 日 14:00 至 2 月 4 日 14:00，单轮轮换）。",
+        "根据官方掉落表中这些 Prime 战甲对应的宝库遗物（Vault Projections）反推遗物池。"
+      ],
+      "featured_frames": [
+        {
+          "id": "limbo_prime",
+          "en": "Limbo Prime",
+          "zh": "Limbo Prime"
+        },
+        {
+          "id": "trinity_prime",
+          "en": "Trinity Prime",
+          "zh": "Trinity Prime"
+        },
+        {
+          "id": "atlas_prime",
+          "en": "Atlas Prime",
+          "zh": "Atlas Prime"
+        },
+        {
+          "id": "vauban_prime",
+          "en": "Vauban Prime",
+          "zh": "Vauban Prime"
+        },
+        {
+          "id": "gauss_prime",
+          "en": "Gauss Prime",
+          "zh": "Gauss Prime"
+        },
+        {
+          "id": "grendel_prime",
+          "en": "Grendel Prime",
+          "zh": "Grendel Prime"
+        },
+        {
+          "id": "chroma_prime",
+          "en": "Chroma Prime",
+          "zh": "Chroma Prime"
+        },
+        {
+          "id": "zephyr_prime",
+          "en": "Zephyr Prime",
+          "zh": "Zephyr Prime"
+        }
+      ],
+      "featured_set_ids": [
+        "limbo_prime",
+        "trinity_prime",
+        "destreza_prime",
+        "pyrana_prime",
+        "dual_kamas_prime",
+        "kavasa_prime_kubrow_collar",
+        "atlas_prime",
+        "vauban_prime",
+        "tekko_prime",
+        "dethcube_prime",
+        "akstiletto_prime",
+        "fragor_prime",
+        "gauss_prime",
+        "grendel_prime",
+        "acceltra_prime",
+        "akarius_prime",
+        "zylok_prime",
+        "masseter_prime",
+        "chroma_prime",
+        "zephyr_prime",
+        "gram_prime",
+        "rubico_prime",
+        "tiberon_prime",
+        "kronen_prime"
+      ],
+      "relics": [
+        {
+          "id": "relic_lith_a11",
+          "base": "Lith A11",
+          "name": "古纪 A11 遗物",
+          "drops": {
+            "common": [
+              "zylok_prime_barrel",
+              "paris_prime_lower_limb",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "akarius_prime_link",
+              "grendel_prime_chassis_blueprint"
+            ],
+            "rare": [
+              "acceltra_prime_barrel"
+            ]
+          }
+        },
+        {
+          "id": "relic_lith_a5",
+          "base": "Lith A5",
+          "name": "古纪 A5 遗物",
+          "drops": {
+            "common": [
+              "tekko_prime_gauntlet",
+              "forma_blueprint",
+              "vasto_prime_barrel"
+            ],
+            "uncommon": [
+              "akstiletto_prime_barrel",
+              "fang_prime_handle"
+            ],
+            "rare": [
+              "atlas_prime_neuroptics_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_lith_c8",
+          "base": "Lith C8",
+          "name": "古纪 C8 遗物",
+          "drops": {
+            "common": [
+              "zephyr_prime_neuroptics_blueprint",
+              "tiberon_prime_blueprint",
+              "burston_prime_receiver"
+            ],
+            "uncommon": [
+              "rubico_prime_stock",
+              "forma_blueprint"
+            ],
+            "rare": [
+              "chroma_prime_neuroptics_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_lith_k8",
+          "base": "Lith K8",
+          "name": "古纪 K8 遗物",
+          "drops": {
+            "common": [
+              "braton_prime_receiver",
+              "forma_blueprint",
+              "lex_prime_receiver"
+            ],
+            "uncommon": [
+              "limbo_prime_neuroptics_blueprint",
+              "trinity_prime_neuroptics_blueprint"
+            ],
+            "rare": [
+              "kavasa_prime_kubrow_collar_buckle"
+            ]
+          }
+        },
+        {
+          "id": "relic_lith_l3",
+          "base": "Lith L3",
+          "name": "古纪 L3 遗物",
+          "drops": {
+            "common": [
+              "pyrana_prime_barrel",
+              "dual_kamas_prime_blueprint",
+              "lex_prime_barrel"
+            ],
+            "uncommon": [
+              "trinity_prime_chassis_blueprint",
+              "kavasa_prime_kubrow_collar_band"
+            ],
+            "rare": [
+              "limbo_prime_chassis_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_lith_t6",
+          "base": "Lith T6",
+          "name": "古纪 T6 遗物",
+          "drops": {
+            "common": [
+              "rubico_prime_barrel",
+              "forma_blueprint",
+              "braton_prime_blueprint"
+            ],
+            "uncommon": [
+              "kronen_prime_handle",
+              "burston_prime_barrel"
+            ],
+            "rare": [
+              "tiberon_prime_stock"
+            ]
+          }
+        },
+        {
+          "id": "relic_lith_v9",
+          "base": "Lith V9",
+          "name": "古纪 V9 遗物",
+          "drops": {
+            "common": [
+              "atlas_prime_blueprint",
+              "forma_blueprint",
+              "vasto_prime_receiver"
+            ],
+            "uncommon": [
+              "dethcube_prime_carapace",
+              "braton_prime_receiver"
+            ],
+            "rare": [
+              "vauban_prime_systems_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_meso_a11",
+          "base": "Meso A11",
+          "name": "前纪 A11 遗物",
+          "drops": {
+            "common": [
+              "gauss_prime_chassis_blueprint",
+              "paris_prime_upper_limb",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "masseter_prime_blueprint",
+              "acceltra_prime_stock"
+            ],
+            "rare": [
+              "akarius_prime_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_meso_p6",
+          "base": "Meso P6",
+          "name": "前纪 P6 遗物",
+          "drops": {
+            "common": [
+              "destreza_prime_handle",
+              "braton_prime_blueprint",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "kavasa_prime_kubrow_collar_blueprint",
+              "trinity_prime_blueprint"
+            ],
+            "rare": [
+              "pyrana_prime_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_meso_r4",
+          "base": "Meso R4",
+          "name": "前纪 R4 遗物",
+          "drops": {
+            "common": [
+              "gram_prime_blade",
+              "zephyr_prime_chassis_blueprint",
+              "braton_prime_barrel"
+            ],
+            "uncommon": [
+              "chroma_prime_systems_blueprint",
+              "forma_blueprint"
+            ],
+            "rare": [
+              "rubico_prime_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_meso_t6",
+          "base": "Meso T6",
+          "name": "前纪 T6 遗物",
+          "drops": {
+            "common": [
+              "dethcube_prime_systems",
+              "forma_blueprint",
+              "fang_prime_blueprint"
+            ],
+            "uncommon": [
+              "akstiletto_prime_receiver",
+              "vauban_prime_chassis_blueprint"
+            ],
+            "rare": [
+              "tekko_prime_blade"
+            ]
+          }
+        },
+        {
+          "id": "relic_meso_v8",
+          "base": "Meso V8",
+          "name": "前纪 V8 遗物",
+          "drops": {
+            "common": [
+              "fragor_prime_head",
+              "forma_blueprint",
+              "fang_prime_blade"
+            ],
+            "uncommon": [
+              "tekko_prime_blueprint",
+              "vasto_prime_blueprint"
+            ],
+            "rare": [
+              "vauban_prime_neuroptics_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_meso_z6",
+          "base": "Meso Z6",
+          "name": "前纪 Z6 遗物",
+          "drops": {
+            "common": [
+              "acceltra_prime_blueprint",
+              "paris_prime_string",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "gauss_prime_neuroptics_blueprint",
+              "bronco_prime_barrel"
+            ],
+            "rare": [
+              "zylok_prime_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_neo_a7",
+          "base": "Neo A7",
+          "name": "中纪 A7 遗物",
+          "drops": {
+            "common": [
+              "lex_prime_receiver",
+              "forma_blueprint",
+              "braton_prime_barrel"
+            ],
+            "uncommon": [
+              "atlas_prime_chassis_blueprint",
+              "dethcube_prime_cerebrum"
+            ],
+            "rare": [
+              "akstiletto_prime_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_neo_d4",
+          "base": "Neo D4",
+          "name": "中纪 D4 遗物",
+          "drops": {
+            "common": [
+              "trinity_prime_systems_blueprint",
+              "braton_prime_barrel",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "dual_kamas_prime_handle",
+              "limbo_prime_blueprint"
+            ],
+            "rare": [
+              "destreza_prime_blade"
+            ]
+          }
+        },
+        {
+          "id": "relic_neo_d6",
+          "base": "Neo D6",
+          "name": "中纪 D6 遗物",
+          "drops": {
+            "common": [
+              "lex_prime_barrel",
+              "forma_blueprint",
+              "braton_prime_blueprint"
+            ],
+            "uncommon": [
+              "akstiletto_prime_link",
+              "fragor_prime_handle"
+            ],
+            "rare": [
+              "dethcube_prime_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_neo_g10",
+          "base": "Neo G10",
+          "name": "中纪 G10 遗物",
+          "drops": {
+            "common": [
+              "masseter_prime_handle",
+              "paris_prime_blueprint",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "gauss_prime_blueprint",
+              "akarius_prime_receiver"
+            ],
+            "rare": [
+              "grendel_prime_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_neo_k3",
+          "base": "Neo K3",
+          "name": "中纪 K3 遗物",
+          "drops": {
+            "common": [
+              "rubico_prime_receiver",
+              "forma_blueprint",
+              "burston_prime_blueprint"
+            ],
+            "uncommon": [
+              "tiberon_prime_barrel",
+              "braton_prime_receiver"
+            ],
+            "rare": [
+              "kronen_prime_blade"
+            ]
+          }
+        },
+        {
+          "id": "relic_neo_m6",
+          "base": "Neo M6",
+          "name": "中纪 M6 遗物",
+          "drops": {
+            "common": [
+              "akarius_prime_barrel",
+              "bronco_prime_receiver",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "acceltra_prime_receiver",
+              "grendel_prime_systems_blueprint"
+            ],
+            "rare": [
+              "masseter_prime_blade"
+            ]
+          }
+        },
+        {
+          "id": "relic_neo_z8",
+          "base": "Neo Z8",
+          "name": "中纪 Z8 遗物",
+          "drops": {
+            "common": [
+              "kronen_prime_blueprint",
+              "chroma_prime_chassis_blueprint",
+              "braton_prime_stock"
+            ],
+            "uncommon": [
+              "gram_prime_blueprint",
+              "forma_blueprint"
+            ],
+            "rare": [
+              "zephyr_prime_systems_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_axi_d3",
+          "base": "Axi D3",
+          "name": "后纪 D3 遗物",
+          "drops": {
+            "common": [
+              "limbo_prime_systems_blueprint",
+              "lex_prime_blueprint",
+              "braton_prime_stock"
+            ],
+            "uncommon": [
+              "pyrana_prime_receiver",
+              "destreza_prime_blueprint"
+            ],
+            "rare": [
+              "dual_kamas_prime_blade"
+            ]
+          }
+        },
+        {
+          "id": "relic_axi_f1",
+          "base": "Axi F1",
+          "name": "后纪 F1 遗物",
+          "drops": {
+            "common": [
+              "lex_prime_blueprint",
+              "forma_blueprint",
+              "braton_prime_stock"
+            ],
+            "uncommon": [
+              "atlas_prime_systems_blueprint",
+              "vauban_prime_blueprint"
+            ],
+            "rare": [
+              "fragor_prime_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_axi_g15",
+          "base": "Axi G15",
+          "name": "后纪 G15 遗物",
+          "drops": {
+            "common": [
+              "grendel_prime_neuroptics_blueprint",
+              "bronco_prime_blueprint",
+              "forma_blueprint"
+            ],
+            "uncommon": [
+              "zylok_prime_receiver",
+              "paris_prime_grip"
+            ],
+            "rare": [
+              "gauss_prime_systems_blueprint"
+            ]
+          }
+        },
+        {
+          "id": "relic_axi_g5",
+          "base": "Axi G5",
+          "name": "后纪 G5 遗物",
+          "drops": {
+            "common": [
+              "chroma_prime_blueprint",
+              "tiberon_prime_receiver",
+              "burston_prime_stock"
+            ],
+            "uncommon": [
+              "zephyr_prime_blueprint",
+              "forma_blueprint"
+            ],
+            "rare": [
+              "gram_prime_handle"
+            ]
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "limbo_prime_blueprint",
+          "name": "Limbo Prime 蓝图"
+        },
+        {
+          "id": "limbo_prime_systems_blueprint",
+          "name": "Limbo Prime 系统"
+        },
+        {
+          "id": "limbo_prime_neuroptics_blueprint",
+          "name": "Limbo Prime 头部神经光元"
+        },
+        {
+          "id": "limbo_prime_chassis_blueprint",
+          "name": "Limbo Prime 机体"
+        },
+        {
+          "id": "trinity_prime_blueprint",
+          "name": "Trinity Prime 蓝图"
+        },
+        {
+          "id": "trinity_prime_neuroptics_blueprint",
+          "name": "Trinity Prime 头部神经光元"
+        },
+        {
+          "id": "trinity_prime_chassis_blueprint",
+          "name": "Trinity Prime 机体"
+        },
+        {
+          "id": "trinity_prime_systems_blueprint",
+          "name": "Trinity Prime 系统"
+        },
+        {
+          "id": "destreza_prime_blueprint",
+          "name": "技巧之剑 Prime 蓝图"
+        },
+        {
+          "id": "destreza_prime_handle",
+          "name": "技巧之剑 Prime 握柄"
+        },
+        {
+          "id": "destreza_prime_blade",
+          "name": "技巧之剑 Prime 刀刃"
+        },
+        {
+          "id": "pyrana_prime_blueprint",
+          "name": "食人鱼 Prime 蓝图"
+        },
+        {
+          "id": "pyrana_prime_receiver",
+          "name": "食人鱼 Prime 枪机"
+        },
+        {
+          "id": "pyrana_prime_barrel",
+          "name": "食人鱼 Prime 枪管"
+        },
+        {
+          "id": "dual_kamas_prime_blueprint",
+          "name": "双短柄战镰 Prime 蓝图"
+        },
+        {
+          "id": "dual_kamas_prime_blade",
+          "name": "双短柄战镰 Prime 刀刃"
+        },
+        {
+          "id": "dual_kamas_prime_handle",
+          "name": "双短柄战镰 Prime 握柄"
+        },
+        {
+          "id": "kavasa_prime_kubrow_collar_blueprint",
+          "name": "喀婆萨 Prime 项圈 蓝图"
+        },
+        {
+          "id": "kavasa_prime_kubrow_collar_buckle",
+          "name": "喀婆萨 Prime 项圈扣"
+        },
+        {
+          "id": "kavasa_prime_kubrow_collar_band",
+          "name": "喀婆萨 Prime 项圈带"
+        },
+        {
+          "id": "atlas_prime_blueprint",
+          "name": "Atlas Prime 蓝图"
+        },
+        {
+          "id": "atlas_prime_systems_blueprint",
+          "name": "Atlas Prime 系统"
+        },
+        {
+          "id": "atlas_prime_neuroptics_blueprint",
+          "name": "Atlas Prime 头部神经光元"
+        },
+        {
+          "id": "atlas_prime_chassis_blueprint",
+          "name": "Atlas Prime 机体"
+        },
+        {
+          "id": "vauban_prime_blueprint",
+          "name": "Vauban Prime 蓝图"
+        },
+        {
+          "id": "vauban_prime_systems_blueprint",
+          "name": "Vauban Prime 系统"
+        },
+        {
+          "id": "vauban_prime_chassis_blueprint",
+          "name": "Vauban Prime 机体"
+        },
+        {
+          "id": "vauban_prime_neuroptics_blueprint",
+          "name": "Vauban Prime 头部神经光元"
+        },
+        {
+          "id": "tekko_prime_blueprint",
+          "name": "铁钩手甲 Prime 蓝图"
+        },
+        {
+          "id": "tekko_prime_gauntlet",
+          "name": "铁钩手甲 Prime 拳套"
+        },
+        {
+          "id": "tekko_prime_blade",
+          "name": "铁钩手甲 Prime 刀刃"
+        },
+        {
+          "id": "dethcube_prime_blueprint",
+          "name": "死亡魔方 Prime 蓝图"
+        },
+        {
+          "id": "dethcube_prime_carapace",
+          "name": "死亡魔方 Prime 外壳"
+        },
+        {
+          "id": "dethcube_prime_systems",
+          "name": "死亡魔方 Prime 系统"
+        },
+        {
+          "id": "dethcube_prime_cerebrum",
+          "name": "死亡魔方 Prime 头部"
+        },
+        {
+          "id": "akstiletto_prime_blueprint",
+          "name": "史提托双枪 Prime 蓝图"
+        },
+        {
+          "id": "akstiletto_prime_barrel",
+          "name": "史提托双枪 Prime 枪管"
+        },
+        {
+          "id": "akstiletto_prime_receiver",
+          "name": "史提托双枪 Prime 枪机"
+        },
+        {
+          "id": "akstiletto_prime_link",
+          "name": "史提托双枪 Prime 连接器"
+        },
+        {
+          "id": "fragor_prime_blueprint",
+          "name": "重击巨锤 Prime 蓝图"
+        },
+        {
+          "id": "fragor_prime_head",
+          "name": "重击巨锤 Prime 锤头"
+        },
+        {
+          "id": "fragor_prime_handle",
+          "name": "重击巨锤 Prime 握柄"
+        },
+        {
+          "id": "gauss_prime_blueprint",
+          "name": "Gauss Prime 蓝图"
+        },
+        {
+          "id": "gauss_prime_systems_blueprint",
+          "name": "Gauss Prime 系统"
+        },
+        {
+          "id": "gauss_prime_chassis_blueprint",
+          "name": "Gauss Prime 机体"
+        },
+        {
+          "id": "gauss_prime_neuroptics_blueprint",
+          "name": "Gauss Prime 头部神经光元"
+        },
+        {
+          "id": "grendel_prime_blueprint",
+          "name": "Grendel Prime 蓝图"
+        },
+        {
+          "id": "grendel_prime_neuroptics_blueprint",
+          "name": "Grendel Prime 头部神经光元"
+        },
+        {
+          "id": "grendel_prime_chassis_blueprint",
+          "name": "Grendel Prime 机体"
+        },
+        {
+          "id": "grendel_prime_systems_blueprint",
+          "name": "Grendel Prime 系统"
+        },
+        {
+          "id": "acceltra_prime_blueprint",
+          "name": "迅发电浆炮 Prime 蓝图"
+        },
+        {
+          "id": "acceltra_prime_barrel",
+          "name": "迅发电浆炮 Prime 枪管"
+        },
+        {
+          "id": "acceltra_prime_stock",
+          "name": "迅发电浆炮 Prime 枪托"
+        },
+        {
+          "id": "acceltra_prime_receiver",
+          "name": "迅发电浆炮 Prime 枪机"
+        },
+        {
+          "id": "akarius_prime_blueprint",
+          "name": "阿利乌双枪 Prime 蓝图"
+        },
+        {
+          "id": "akarius_prime_link",
+          "name": "阿利乌双枪 Prime 连接器"
+        },
+        {
+          "id": "akarius_prime_receiver",
+          "name": "阿利乌双枪 Prime 枪机"
+        },
+        {
+          "id": "akarius_prime_barrel",
+          "name": "阿利乌双枪 Prime 枪管"
+        },
+        {
+          "id": "zylok_prime_blueprint",
+          "name": "席尔火枪 Prime 蓝图"
+        },
+        {
+          "id": "zylok_prime_receiver",
+          "name": "席尔火枪 Prime 枪机"
+        },
+        {
+          "id": "zylok_prime_barrel",
+          "name": "席尔火枪 Prime 枪管"
+        },
+        {
+          "id": "masseter_prime_blueprint",
+          "name": "咀嚼金杖 Prime 蓝图"
+        },
+        {
+          "id": "masseter_prime_handle",
+          "name": "咀嚼金杖 Prime 握柄"
+        },
+        {
+          "id": "masseter_prime_blade",
+          "name": "咀嚼金杖 Prime 刀刃"
+        },
+        {
+          "id": "chroma_prime_blueprint",
+          "name": "Chroma Prime 蓝图"
+        },
+        {
+          "id": "chroma_prime_neuroptics_blueprint",
+          "name": "Chroma Prime 头部神经光元"
+        },
+        {
+          "id": "chroma_prime_systems_blueprint",
+          "name": "Chroma Prime 系统"
+        },
+        {
+          "id": "chroma_prime_chassis_blueprint",
+          "name": "Chroma Prime 机体"
+        },
+        {
+          "id": "zephyr_prime_blueprint",
+          "name": "Zephyr Prime 蓝图"
+        },
+        {
+          "id": "zephyr_prime_neuroptics_blueprint",
+          "name": "Zephyr Prime 头部神经光元"
+        },
+        {
+          "id": "zephyr_prime_chassis_blueprint",
+          "name": "Zephyr Prime 机体"
+        },
+        {
+          "id": "zephyr_prime_systems_blueprint",
+          "name": "Zephyr Prime 系统"
+        },
+        {
+          "id": "gram_prime_blueprint",
+          "name": "格拉姆 Prime 蓝图"
+        },
+        {
+          "id": "gram_prime_handle",
+          "name": "格拉姆 Prime 握柄"
+        },
+        {
+          "id": "gram_prime_blade",
+          "name": "格拉姆 Prime 刀刃"
+        },
+        {
+          "id": "rubico_prime_blueprint",
+          "name": "绝路 Prime 蓝图"
+        },
+        {
+          "id": "rubico_prime_stock",
+          "name": "绝路 Prime 枪托"
+        },
+        {
+          "id": "rubico_prime_barrel",
+          "name": "绝路 Prime 枪管"
+        },
+        {
+          "id": "rubico_prime_receiver",
+          "name": "绝路 Prime 枪机"
+        },
+        {
+          "id": "tiberon_prime_blueprint",
+          "name": "狂鲨 Prime 蓝图"
+        },
+        {
+          "id": "tiberon_prime_receiver",
+          "name": "狂鲨 Prime 枪机"
+        },
+        {
+          "id": "tiberon_prime_stock",
+          "name": "狂鲨 Prime 枪托"
+        },
+        {
+          "id": "tiberon_prime_barrel",
+          "name": "狂鲨 Prime 枪管"
+        },
+        {
+          "id": "kronen_prime_blueprint",
+          "name": "皇家拐刃 Prime 蓝图"
+        },
+        {
+          "id": "kronen_prime_handle",
+          "name": "皇家拐刃 Prime 握柄"
+        },
+        {
+          "id": "kronen_prime_blade",
+          "name": "皇家拐刃 Prime 刀刃"
+        },
+        {
+          "id": "burston_prime_blueprint",
+          "name": "伯斯顿 Prime 蓝图",
+          "junk": true
+        },
+        {
+          "id": "burston_prime_stock",
+          "name": "伯斯顿 Prime 枪托",
+          "junk": true
+        },
+        {
+          "id": "burston_prime_receiver",
+          "name": "伯斯顿 Prime 枪机",
+          "junk": true
+        },
+        {
+          "id": "burston_prime_barrel",
+          "name": "伯斯顿 Prime 枪管",
+          "junk": true
+        },
+        {
+          "id": "braton_prime_blueprint",
+          "name": "布莱顿 Prime 蓝图",
+          "junk": true
+        },
+        {
+          "id": "braton_prime_stock",
+          "name": "布莱顿 Prime 枪托",
+          "junk": true
+        },
+        {
+          "id": "braton_prime_receiver",
+          "name": "布莱顿 Prime 枪机",
+          "junk": true
+        },
+        {
+          "id": "braton_prime_barrel",
+          "name": "布莱顿 Prime 枪管",
+          "junk": true
+        },
+        {
+          "id": "paris_prime_blueprint",
+          "name": "帕里斯 Prime 蓝图",
+          "junk": true
+        },
+        {
+          "id": "paris_prime_grip",
+          "name": "帕里斯 Prime 弓身",
+          "junk": true
+        },
+        {
+          "id": "paris_prime_lower_limb",
+          "name": "帕里斯 Prime 下弓臂",
+          "junk": true
+        },
+        {
+          "id": "paris_prime_upper_limb",
+          "name": "帕里斯 Prime 上弓臂",
+          "junk": true
+        },
+        {
+          "id": "paris_prime_string",
+          "name": "帕里斯 Prime 弓弦",
+          "junk": true
+        },
+        {
+          "id": "fang_prime_blueprint",
+          "name": "狼牙 Prime 蓝图",
+          "junk": true
+        },
+        {
+          "id": "fang_prime_handle",
+          "name": "狼牙 Prime 握柄",
+          "junk": true
+        },
+        {
+          "id": "fang_prime_blade",
+          "name": "狼牙 Prime 刀刃",
+          "junk": true
+        },
+        {
+          "id": "vasto_prime_blueprint",
+          "name": "瓦斯托 Prime 蓝图"
+        },
+        {
+          "id": "vasto_prime_barrel",
+          "name": "瓦斯托 Prime 枪管"
+        },
+        {
+          "id": "vasto_prime_receiver",
+          "name": "瓦斯托 Prime 枪机"
+        },
+        {
+          "id": "bronco_prime_blueprint",
+          "name": "野马 Prime 蓝图",
+          "junk": true
+        },
+        {
+          "id": "bronco_prime_barrel",
+          "name": "野马 Prime 枪管",
+          "junk": true
+        },
+        {
+          "id": "bronco_prime_receiver",
+          "name": "野马 Prime 枪机",
+          "junk": true
+        },
+        {
+          "id": "lex_prime_blueprint",
+          "name": "雷克斯 Prime 蓝图",
+          "junk": true
+        },
+        {
+          "id": "lex_prime_receiver",
+          "name": "雷克斯 Prime 枪机",
+          "junk": true
+        },
+        {
+          "id": "lex_prime_barrel",
+          "name": "雷克斯 Prime 枪管",
+          "junk": true
+        },
+        {
+          "id": "forma_blueprint",
+          "name": "Forma 蓝图",
+          "junk": true,
+          "junk_score": -2
+        }
+      ],
+      "sets": [
+        {
+          "id": "limbo_prime",
+          "name": "Limbo Prime",
+          "parts": [
+            {
+              "item": "limbo_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "limbo_prime_systems_blueprint",
+              "need": 1
+            },
+            {
+              "item": "limbo_prime_neuroptics_blueprint",
+              "need": 1
+            },
+            {
+              "item": "limbo_prime_chassis_blueprint",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "trinity_prime",
+          "name": "Trinity Prime",
+          "parts": [
+            {
+              "item": "trinity_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "trinity_prime_neuroptics_blueprint",
+              "need": 1
+            },
+            {
+              "item": "trinity_prime_chassis_blueprint",
+              "need": 1
+            },
+            {
+              "item": "trinity_prime_systems_blueprint",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "destreza_prime",
+          "name": "技巧之剑 Prime",
+          "parts": [
+            {
+              "item": "destreza_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "destreza_prime_handle",
+              "need": 1
+            },
+            {
+              "item": "destreza_prime_blade",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "pyrana_prime",
+          "name": "食人鱼 Prime",
+          "parts": [
+            {
+              "item": "pyrana_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "pyrana_prime_receiver",
+              "need": 1
+            },
+            {
+              "item": "pyrana_prime_barrel",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "dual_kamas_prime",
+          "name": "双短柄战镰 Prime",
+          "parts": [
+            {
+              "item": "dual_kamas_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "dual_kamas_prime_blade",
+              "need": 1
+            },
+            {
+              "item": "dual_kamas_prime_handle",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "kavasa_prime_kubrow_collar",
+          "name": "喀婆萨 Prime 项圈",
+          "parts": [
+            {
+              "item": "kavasa_prime_kubrow_collar_blueprint",
+              "need": 1
+            },
+            {
+              "item": "kavasa_prime_kubrow_collar_buckle",
+              "need": 1
+            },
+            {
+              "item": "kavasa_prime_kubrow_collar_band",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "atlas_prime",
+          "name": "Atlas Prime",
+          "parts": [
+            {
+              "item": "atlas_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "atlas_prime_systems_blueprint",
+              "need": 1
+            },
+            {
+              "item": "atlas_prime_neuroptics_blueprint",
+              "need": 1
+            },
+            {
+              "item": "atlas_prime_chassis_blueprint",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "vauban_prime",
+          "name": "Vauban Prime",
+          "parts": [
+            {
+              "item": "vauban_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "vauban_prime_systems_blueprint",
+              "need": 1
+            },
+            {
+              "item": "vauban_prime_chassis_blueprint",
+              "need": 1
+            },
+            {
+              "item": "vauban_prime_neuroptics_blueprint",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "tekko_prime",
+          "name": "铁钩手甲 Prime",
+          "parts": [
+            {
+              "item": "tekko_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "tekko_prime_gauntlet",
+              "need": 1
+            },
+            {
+              "item": "tekko_prime_blade",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "dethcube_prime",
+          "name": "死亡魔方 Prime",
+          "parts": [
+            {
+              "item": "dethcube_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "dethcube_prime_carapace",
+              "need": 1
+            },
+            {
+              "item": "dethcube_prime_systems",
+              "need": 1
+            },
+            {
+              "item": "dethcube_prime_cerebrum",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "akstiletto_prime",
+          "name": "史提托双枪 Prime",
+          "parts": [
+            {
+              "item": "akstiletto_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "akstiletto_prime_barrel",
+              "need": 1
+            },
+            {
+              "item": "akstiletto_prime_receiver",
+              "need": 1
+            },
+            {
+              "item": "akstiletto_prime_link",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "fragor_prime",
+          "name": "重击巨锤 Prime",
+          "parts": [
+            {
+              "item": "fragor_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "fragor_prime_head",
+              "need": 1
+            },
+            {
+              "item": "fragor_prime_handle",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "gauss_prime",
+          "name": "Gauss Prime",
+          "parts": [
+            {
+              "item": "gauss_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "gauss_prime_systems_blueprint",
+              "need": 1
+            },
+            {
+              "item": "gauss_prime_chassis_blueprint",
+              "need": 1
+            },
+            {
+              "item": "gauss_prime_neuroptics_blueprint",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "grendel_prime",
+          "name": "Grendel Prime",
+          "parts": [
+            {
+              "item": "grendel_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "grendel_prime_neuroptics_blueprint",
+              "need": 1
+            },
+            {
+              "item": "grendel_prime_chassis_blueprint",
+              "need": 1
+            },
+            {
+              "item": "grendel_prime_systems_blueprint",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "acceltra_prime",
+          "name": "迅发电浆炮 Prime",
+          "parts": [
+            {
+              "item": "acceltra_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "acceltra_prime_barrel",
+              "need": 1
+            },
+            {
+              "item": "acceltra_prime_stock",
+              "need": 1
+            },
+            {
+              "item": "acceltra_prime_receiver",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "akarius_prime",
+          "name": "阿利乌双枪 Prime",
+          "parts": [
+            {
+              "item": "akarius_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "akarius_prime_link",
+              "need": 1
+            },
+            {
+              "item": "akarius_prime_receiver",
+              "need": 1
+            },
+            {
+              "item": "akarius_prime_barrel",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "zylok_prime",
+          "name": "席尔火枪 Prime",
+          "parts": [
+            {
+              "item": "zylok_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "zylok_prime_receiver",
+              "need": 1
+            },
+            {
+              "item": "zylok_prime_barrel",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "masseter_prime",
+          "name": "咀嚼金杖 Prime",
+          "parts": [
+            {
+              "item": "masseter_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "masseter_prime_handle",
+              "need": 1
+            },
+            {
+              "item": "masseter_prime_blade",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "chroma_prime",
+          "name": "Chroma Prime",
+          "parts": [
+            {
+              "item": "chroma_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "chroma_prime_neuroptics_blueprint",
+              "need": 1
+            },
+            {
+              "item": "chroma_prime_systems_blueprint",
+              "need": 1
+            },
+            {
+              "item": "chroma_prime_chassis_blueprint",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "zephyr_prime",
+          "name": "Zephyr Prime",
+          "parts": [
+            {
+              "item": "zephyr_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "zephyr_prime_neuroptics_blueprint",
+              "need": 1
+            },
+            {
+              "item": "zephyr_prime_chassis_blueprint",
+              "need": 1
+            },
+            {
+              "item": "zephyr_prime_systems_blueprint",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "gram_prime",
+          "name": "格拉姆 Prime",
+          "parts": [
+            {
+              "item": "gram_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "gram_prime_handle",
+              "need": 1
+            },
+            {
+              "item": "gram_prime_blade",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "rubico_prime",
+          "name": "绝路 Prime",
+          "parts": [
+            {
+              "item": "rubico_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "rubico_prime_stock",
+              "need": 1
+            },
+            {
+              "item": "rubico_prime_barrel",
+              "need": 1
+            },
+            {
+              "item": "rubico_prime_receiver",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "tiberon_prime",
+          "name": "狂鲨 Prime",
+          "parts": [
+            {
+              "item": "tiberon_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "tiberon_prime_receiver",
+              "need": 1
+            },
+            {
+              "item": "tiberon_prime_stock",
+              "need": 1
+            },
+            {
+              "item": "tiberon_prime_barrel",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "kronen_prime",
+          "name": "皇家拐刃 Prime",
+          "parts": [
+            {
+              "item": "kronen_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "kronen_prime_handle",
+              "need": 1
+            },
+            {
+              "item": "kronen_prime_blade",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "burston_prime",
+          "name": "伯斯顿 Prime",
+          "parts": [
+            {
+              "item": "burston_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "burston_prime_stock",
+              "need": 1
+            },
+            {
+              "item": "burston_prime_receiver",
+              "need": 1
+            },
+            {
+              "item": "burston_prime_barrel",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "braton_prime",
+          "name": "布莱顿 Prime",
+          "parts": [
+            {
+              "item": "braton_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "braton_prime_stock",
+              "need": 1
+            },
+            {
+              "item": "braton_prime_receiver",
+              "need": 1
+            },
+            {
+              "item": "braton_prime_barrel",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "paris_prime",
+          "name": "帕里斯 Prime",
+          "parts": [
+            {
+              "item": "paris_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "paris_prime_grip",
+              "need": 1
+            },
+            {
+              "item": "paris_prime_lower_limb",
+              "need": 1
+            },
+            {
+              "item": "paris_prime_upper_limb",
+              "need": 1
+            },
+            {
+              "item": "paris_prime_string",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "fang_prime",
+          "name": "狼牙 Prime",
+          "parts": [
+            {
+              "item": "fang_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "fang_prime_handle",
+              "need": 1
+            },
+            {
+              "item": "fang_prime_blade",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "vasto_prime",
+          "name": "瓦斯托 Prime",
+          "parts": [
+            {
+              "item": "vasto_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "vasto_prime_barrel",
+              "need": 1
+            },
+            {
+              "item": "vasto_prime_receiver",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "bronco_prime",
+          "name": "野马 Prime",
+          "parts": [
+            {
+              "item": "bronco_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "bronco_prime_barrel",
+              "need": 1
+            },
+            {
+              "item": "bronco_prime_receiver",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "lex_prime",
+          "name": "雷克斯 Prime",
+          "parts": [
+            {
+              "item": "lex_prime_blueprint",
+              "need": 1
+            },
+            {
+              "item": "lex_prime_receiver",
+              "need": 1
+            },
+            {
+              "item": "lex_prime_barrel",
+              "need": 1
+            }
+          ]
+        },
+        {
+          "id": "forma",
+          "name": "Forma",
+          "parts": [
+            {
+              "item": "forma_blueprint",
+              "need": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "current:sevagoth_prime",
+      "period": "current",
+      "target_set_id": "sevagoth_prime",
+      "target_label": "Sevagoth Prime",
+      "label": "当期 · Sevagoth Prime",
+      "team_relics": [
+        "relic_lith_s20",
+        "relic_meso_e8",
+        "relic_neo_n25",
+        "relic_lith_s20"
+      ],
+      "goals": {
+        "sevagoth_prime": 1
+      }
+    },
+    {
+      "id": "current:hydroid_prime",
+      "period": "current",
+      "target_set_id": "hydroid_prime",
+      "target_label": "Hydroid Prime",
+      "label": "当期 · Hydroid Prime",
+      "team_relics": [
+        "relic_meso_e8",
+        "relic_neo_h5",
+        "relic_neo_n25",
+        "relic_axi_n14"
+      ],
+      "goals": {
+        "hydroid_prime": 1
+      }
+    },
+    {
+      "id": "next:limbo_prime",
+      "period": "next",
+      "target_set_id": "limbo_prime",
+      "target_label": "Limbo Prime",
+      "label": "下一期 · Limbo Prime",
+      "team_relics": [
+        "relic_lith_k8",
+        "relic_lith_l3",
+        "relic_neo_d4",
+        "relic_axi_d3"
+      ],
+      "goals": {
+        "limbo_prime": 1
+      }
+    },
+    {
+      "id": "next:trinity_prime",
+      "period": "next",
+      "target_set_id": "trinity_prime",
+      "target_label": "Trinity Prime",
+      "label": "下一期 · Trinity Prime",
+      "team_relics": [
+        "relic_lith_k8",
+        "relic_lith_l3",
+        "relic_meso_p6",
+        "relic_neo_d4"
+      ],
+      "goals": {
+        "trinity_prime": 1
+      }
+    },
+    {
+      "id": "next:atlas_prime",
+      "period": "next",
+      "target_set_id": "atlas_prime",
+      "target_label": "Atlas Prime",
+      "label": "下一期 · Atlas Prime",
+      "team_relics": [
+        "relic_lith_a5",
+        "relic_lith_v9",
+        "relic_neo_a7",
+        "relic_axi_f1"
+      ],
+      "goals": {
+        "atlas_prime": 1
+      }
+    },
+    {
+      "id": "next:vauban_prime",
+      "period": "next",
+      "target_set_id": "vauban_prime",
+      "target_label": "Vauban Prime",
+      "label": "下一期 · Vauban Prime",
+      "team_relics": [
+        "relic_lith_v9",
+        "relic_meso_t6",
+        "relic_meso_v8",
+        "relic_axi_f1"
+      ],
+      "goals": {
+        "vauban_prime": 1
+      }
+    },
+    {
+      "id": "next:gauss_prime",
+      "period": "next",
+      "target_set_id": "gauss_prime",
+      "target_label": "Gauss Prime",
+      "label": "下一期 · Gauss Prime",
+      "team_relics": [
+        "relic_meso_a11",
+        "relic_meso_z6",
+        "relic_neo_g10",
+        "relic_axi_g15"
+      ],
+      "goals": {
+        "gauss_prime": 1
+      }
+    },
+    {
+      "id": "next:grendel_prime",
+      "period": "next",
+      "target_set_id": "grendel_prime",
+      "target_label": "Grendel Prime",
+      "label": "下一期 · Grendel Prime",
+      "team_relics": [
+        "relic_lith_a11",
+        "relic_neo_g10",
+        "relic_neo_m6",
+        "relic_axi_g15"
+      ],
+      "goals": {
+        "grendel_prime": 1
+      }
+    },
+    {
+      "id": "next:chroma_prime",
+      "period": "next",
+      "target_set_id": "chroma_prime",
+      "target_label": "Chroma Prime",
+      "label": "下一期 · Chroma Prime",
+      "team_relics": [
+        "relic_lith_c8",
+        "relic_meso_r4",
+        "relic_neo_z8",
+        "relic_axi_g5"
+      ],
+      "goals": {
+        "chroma_prime": 1
+      }
+    },
+    {
+      "id": "next:zephyr_prime",
+      "period": "next",
+      "target_set_id": "zephyr_prime",
+      "target_label": "Zephyr Prime",
+      "label": "下一期 · Zephyr Prime",
+      "team_relics": [
+        "relic_lith_c8",
+        "relic_meso_r4",
+        "relic_neo_z8",
+        "relic_axi_g5"
+      ],
+      "goals": {
+        "zephyr_prime": 1
+      }
+    },
+    {
+      "id": "next:chroma_prime_zephyr_prime",
+      "period": "next",
+      "target_set_id": "chroma_prime",
+      "target_label": "Chroma Prime + Zephyr Prime",
+      "label": "下一期 · Chroma Prime + Zephyr Prime",
+      "team_relics": [
+        "relic_lith_c8",
+        "relic_meso_r4",
+        "relic_neo_z8",
+        "relic_axi_g5"
+      ],
+      "goals": {
+        "chroma_prime": 1,
+        "zephyr_prime": 1
+      },
+      "pair": true
+    }
+  ],
+  "default_scenario": "current:sevagoth_prime"
+}

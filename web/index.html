@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>虚空遗物 · 蒙特卡洛规划器</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">◈</div>
+      <div>
+        <h1>虚空遗物 <span>· 蒙特卡洛规划器</span></h1>
+        <p>Prime 重生 · 有界递归 · 分布报告</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card resurgence-card">
+        <div class="card-head"><h2><span class="step">00</span> Prime 重生</h2></div>
+        <div id="resurgencePeriods" class="res-periods"></div>
+        <label class="field mt10"><span>重生方案</span><select id="scenarioSelect"></select></label>
+        <div class="res-actions">
+          <button id="btnVerifySources" class="btn btn-ghost">核对官方来源</button>
+        </div>
+        <div id="verifyResult" class="verify-result"></div>
+      </section>
+
+
+      <section class="card">
+        <div class="card-head"><h2><span class="step">01</span> 目标</h2><span class="hint">主目标设套数 · 副目标无数量 · 瓶颈优先</span></div>
+        <div class="goal-subhead"><span>主目标</span><small>目标套数下限</small></div>
+        <div id="goalRows" class="goal-rows"></div>
+        <div class="goal-add">
+          <select id="goalAddSelect"></select>
+          <button id="btnAddGoal" class="btn btn-ghost">＋ 添加主目标</button>
+        </div>
+        <div class="divider"></div>
+        <div class="goal-subhead"><span>副目标</span><small>不限制数量 · 出现时优先选择</small></div>
+        <div id="sideGoalRows" class="goal-rows side-goal-rows"></div>
+        <div class="goal-add">
+          <select id="sideGoalAddSelect"></select>
+          <button id="btnAddSideGoal" class="btn btn-ghost">＋ 添加副目标</button>
+        </div>
+        <p class="note">副目标会自动优先最落后 / 最稀缺的缺口；已足够下一套的副目标部件不会被顺手捡。未设为主目标/副目标的套装仍作为普通副产物候选（满足触发规则才补齐）。</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2><span class="step">02</span> 模拟设置</h2></div>
+        <div class="field-grid two">
+          <label class="field"><span>模拟次数</span><input id="inTrials" type="number" min="1" max="1000000" step="1000"></label>
+          <label class="field"><span>预算上限（每人遗物）</span><input id="inBudget" type="number" min="0" step="1"></label>
+        </div>
+        <button id="btnRun" class="btn btn-primary btn-run"><span>▶</span><span id="btnRunText">运行模拟</span></button>
+        <div class="run-status" id="runStatus"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2><span class="step">03</span> 副产物补齐设置</h2></div>
+        <label class="switch-line"><input type="checkbox" id="inBackfill"><span>启用副产物补齐（有界递归）</span></label>
+        <div class="field-grid two mt8">
+          <label class="field"><span>最大递归深度 D</span><input id="inMaxDepth" type="number" min="0" max="100"></label>
+          <label class="field"><span>每套装补齐上限</span><input id="inMaxSets" type="number" min="0"></label>
+          <label class="field"><span>已有部件下限</span><input id="inMinExisting" type="number" min="0"></label>
+          <label class="field"><span>缺口部件上限</span><input id="inMaxMissing" type="number" min="0"></label>
+          <label class="field"><span>预计成本 / 剩余预算 ≤</span><input id="inRatio" type="number" min="0" step="0.05"></label>
+          <label class="switch-line small"><input type="checkbox" id="inAllowNew"><span>允许补齐中触发新候选</span></label>
+        </div>
+        <p class="note" id="backfillHint"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2><span class="step">04</span> 组队构成</h2><span class="hint">按奖励稀有度分别选择 · 遗物自动</span></div>
+        <div class="team-grid">
+          <label class="field"><span>常见奖励</span><select id="teamCommon"></select></label>
+          <label class="field"><span>罕见奖励</span><select id="teamUncommon"></select></label>
+          <label class="field"><span>稀有奖励</span><select id="teamRare"></select></label>
+        </div>
+        <p class="note">分别选择开常见 / 罕见 / 稀有奖励时的 4 人精炼组合（4 光辉、2 光辉 2 完整、2 光辉 2 垃圾、4 无瑕、4 完整、2 完整 2 垃圾）。每轮 4 人同开一个遗物，开哪个遗物由软件按当前目标缺口自动选择；每轮从 4 份奖励中只选择 1 份进入库存。</p>
+      </section>
+
+      <section class="card relic-list-card">
+        <div class="card-head"><h2><span class="step">05</span> 遗物清单</h2></div>
+        <div id="relicList" class="relic-list"></div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="emptyState" class="empty-state">
+        <div class="empty-card">
+          <div class="empty-glyph">◈</div>
+          <h2>把“要刷多少”变成一张分布图</h2>
+          <p>左侧选择当期或下一期 Prime 重生方案，设置主目标、副目标与预算上限，右侧一次运行得到：主目标成功率、主目标 + 副产物补齐成功率、P50 / P90 / P95 / P99、停止原因与开箱轮数—成功率曲线。</p>
+          <p class="empty-tip">默认方案会自动运行。P99 为高置信档位。</p>
+        </div>
+      </div>
+      <div id="results" hidden></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="warnModal" hidden>
+    <div class="modal modal-warn" role="dialog" aria-modal="true" aria-label="组队构成提醒">
+      <div class="modal-head">
+        <div><div class="eyebrow">WARNING</div><h2>常见奖励使用了 4 光辉</h2></div>
+        <button class="icon-btn" id="btnWarnClose" title="关闭">✕</button>
+      </div>
+      <p class="modal-desc">光辉会把掉率从常见移向罕见 / 稀有，用 4 光辉开常见奖励通常会降低常见部件的获取效率。是否更改“常见奖励”的组队构成？</p>
+      <div class="modal-actions">
+        <span class="flex-spacer"></span>
+        <button class="btn btn-ghost" id="btnWarnChange">去更改</button>
+        <button class="btn btn-primary" id="btnWarnContinue">仍然计算</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
