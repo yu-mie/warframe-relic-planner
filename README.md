@@ -15,16 +15,24 @@
 - 提供当期遗物清单
 - 原生 Windows GUI，可直接运行 exe，不需要浏览器或 Python 环境
 
-## 使用
+## 下载
 
-Windows：下载 Release 压缩包并解压后，直接双击 `WarframeRelicPlanner.exe`（或 `start_ui.bat`）启动，在界面中操作：
+Windows：直接下载 Release 中的 `WarframeRelicPlanner.exe` 后双击运行，无需解压：
+
+https://github.com/yu-mie/warframe-relic-planner/releases/latest
+
+## 使用
 
 1. 选择当期或下一期的 Prime 重生方案
 2. 添加主目标 / 副目标并设置目标套数
 3. 设置模拟次数、预算上限（每人遗物）和组队构成
 4. 点击“运行模拟”查看结果
 
-无需安装 Python 或其他第三方依赖。
+无需安装 Python、浏览器或其他第三方依赖。
+
+## 源码
+
+C++ 源码位于 `cpp/` 目录，使用 Windows 原生 Win32 / GDI 实现。
 
 ## 数据来源
 
