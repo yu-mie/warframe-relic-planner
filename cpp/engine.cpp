@@ -2,6 +2,7 @@
 #include "engine.hpp"
 #include <algorithm>
 #include <cfloat>
+#include <chrono>
 #include <climits>
 #include <cstdio>
 #include <cstdlib>
@@ -280,7 +281,11 @@ static vector<Candidate> scanCandidates(const Prepared& p, const vector<int>& in
   return cands;
 }
 
-struct TrialRec { int rounds; bool mainOk; bool fullOk; int mainRound; int fullRound; int stop; int targetRelics; };
+struct TrialRec {
+  int rounds; bool mainOk; bool fullOk; int mainRound; int fullRound; int stop; int targetRelics;
+  // 分位明细采集：每个 trial 的 action 开箱轮数、最终套装数、最终部件库存（仅采集，不改动仿真算法与随机数）。
+  vector<int> actionOpens, setCounts, inv;
+};
 
 static int STOP_GOAL_COMPLETE = 0, STOP_BUDGET = 1, STOP_DEPTH = 2, STOP_BACKFILL = 3, STOP_NO_FEASIBLE = 4;
 
@@ -292,7 +297,7 @@ static TrialRec simulateTrial(const Prepared& p, uint64_t seed, int B) {
 
   bool mainPossible = true;
   for (int i : p.mainRequired) if (p.pItem[i] <= 1e-12) { mainPossible = false; break; }
-  if (!mainPossible) return {0, false, false, -1, -1, STOP_NO_FEASIBLE, 0};
+  if (!mainPossible) return {0, false, false, -1, -1, STOP_NO_FEASIBLE, 0, std::move(actionOpens), std::move(setCounts), std::move(inv)};
 
   auto sampleSlot = [&](int a, int sl) -> int {
     double r = rand01();
@@ -338,7 +343,7 @@ static TrialRec simulateTrial(const Prepared& p, uint64_t seed, int B) {
   if (!mainDone) {
     int targetRelics = 0;
     for (int a = 0; a < nActions; ++a) targetRelics += actionOpens[a] * p.actionTargetSlots[a];
-    return {rounds, false, false, -1, -1, noFeasible ? STOP_NO_FEASIBLE : STOP_BUDGET, targetRelics};
+    return {rounds, false, false, -1, -1, noFeasible ? STOP_NO_FEASIBLE : STOP_BUDGET, targetRelics, std::move(actionOpens), std::move(setCounts), std::move(inv)};
   }
 
   vector<int> sideTrig(nSets, 0), sideComp(nSets, 0);
@@ -384,7 +389,7 @@ static TrialRec simulateTrial(const Prepared& p, uint64_t seed, int B) {
   }
   int targetRelics = 0;
   for (int a = 0; a < nActions; ++a) targetRelics += actionOpens[a] * p.actionTargetSlots[a];
-  return {rounds, true, fullOk, mainRound, fullOk ? rounds : -1, stop, targetRelics};
+  return {rounds, true, fullOk, mainRound, fullOk ? rounds : -1, stop, targetRelics, std::move(actionOpens), std::move(setCounts), std::move(inv)};
 }
 
 static int quantileFromHist(const vector<long long>& hist, double q) {
@@ -396,35 +401,91 @@ static int quantileFromHist(const vector<long long>& hist, double q) {
 }
 
 struct Agg {
+  int B = 0;
+  int nItems = 0, nSets = 0, nActions = 0;
+  int S = 0; // 明细直方图行宽 = B+2
+  long long trialCount = 0;
   long long mainSucc = 0, fullSucc = 0;
   vector<long long> mainHist, fullHist, roundsHist, relicHist;
+  vector<long long> mainAllHist, fullAllHist;
+  vector<long long> mainRelicSum, fullRelicSum; // size B+2: 成功 trial 的 targetRelics 总和（按完成轮数分桶）
   long long stops[5] = {0,0,0,0,0};
-  Agg(int B) : mainHist(B+1,0), fullHist(B+1,0), roundsHist(B+1,0), relicHist(4*B+2,0) {}
+  // 分位明细直方图（扁平 row-major，行宽 S；只累加 >0 的值，0 的计数由 trialCount 推导）：
+  //   actionOpenH[a*S+v] = 使用过动作 a 且开箱 v 轮的 trial 数（v=0 不计，与 Python action_open_hists 一致）
+  //   setFinalH[s*S+v]   = 最终获得 v 套的 trial 数（v>0；0 套 = trialCount - Σ）
+  //   itemInvH[i*S+v]    = 部件 i 最终库存 v 的 trial 数（v>0；0 = trialCount - Σ）
+  vector<int> actionOpenH, setFinalH, itemInvH;
+  Agg(int budget, int items_ = 0, int sets_ = 0, int actions_ = 0)
+    : B(budget), nItems(items_), nSets(sets_), nActions(actions_), S(budget + 2),
+      mainHist(budget+1,0), fullHist(budget+1,0), roundsHist(budget+1,0), relicHist(4*budget+2,0),
+      mainAllHist(budget+2,0), fullAllHist(budget+2,0),
+      mainRelicSum(budget+2,0), fullRelicSum(budget+2,0),
+      actionOpenH((size_t)actions_ * (budget + 2), 0),
+      setFinalH((size_t)sets_ * (budget + 2), 0),
+      itemInvH((size_t)items_ * (budget + 2), 0) {}
   void add(const TrialRec& r) {
-    if (r.mainOk) { mainSucc++; if (r.mainRound >= 0 && r.mainRound < (int)mainHist.size()) mainHist[r.mainRound]++; }
-    if (r.fullOk) { fullSucc++; if (r.fullRound >= 0 && r.fullRound < (int)fullHist.size()) fullHist[r.fullRound]++; }
+    trialCount++;
+    if (r.mainOk) {
+      mainSucc++;
+      if (r.mainRound >= 0 && r.mainRound < (int)mainHist.size()) mainHist[r.mainRound]++;
+      if (r.mainRound >= 0 && r.mainRound < (int)mainAllHist.size()) mainAllHist[r.mainRound]++;
+      if (r.mainRound >= 0 && r.mainRound < (int)mainRelicSum.size()) mainRelicSum[r.mainRound] += r.targetRelics;
+    } else {
+      mainAllHist[B+1]++; // censored: failed trial recorded at budget+1
+    }
+    if (r.fullOk) {
+      fullSucc++;
+      if (r.fullRound >= 0 && r.fullRound < (int)fullHist.size()) fullHist[r.fullRound]++;
+      if (r.fullRound >= 0 && r.fullRound < (int)fullAllHist.size()) fullAllHist[r.fullRound]++;
+      if (r.fullRound >= 0 && r.fullRound < (int)fullRelicSum.size()) fullRelicSum[r.fullRound] += r.targetRelics;
+    } else {
+      fullAllHist[B+1]++; // censored: failed trial recorded at budget+1
+    }
     if (r.rounds >= 0 && r.rounds < (int)roundsHist.size()) roundsHist[r.rounds]++;
     if (r.targetRelics >= 0 && r.targetRelics < (int)relicHist.size()) relicHist[r.targetRelics]++;
     if (r.stop >= 0 && r.stop < 5) stops[r.stop]++;
+    // 分位明细：按 action / set / item 的边际直方图（只写 >0 的桶，避免 0 桶的无效写入）
+    const int stride = S;
+    for (int a = 0, m = min(nActions, (int)r.actionOpens.size()); a < m; ++a) {
+      int v = r.actionOpens[a];
+      if (v > 0 && v < stride) actionOpenH[(size_t)a * stride + v]++;
+    }
+    for (int s = 0, m = min(nSets, (int)r.setCounts.size()); s < m; ++s) {
+      int v = r.setCounts[s];
+      if (v > 0 && v < stride) setFinalH[(size_t)s * stride + v]++;
+    }
+    for (int i = 0, m = min(nItems, (int)r.inv.size()); i < m; ++i) {
+      int v = r.inv[i];
+      if (v > 0 && v < stride) itemInvH[(size_t)i * stride + v]++;
+    }
   }
   void merge(const Agg& o) {
+    trialCount += o.trialCount;
     mainSucc += o.mainSucc; fullSucc += o.fullSucc;
     for (size_t i=0;i<mainHist.size();++i) mainHist[i]+=o.mainHist[i];
     for (size_t i=0;i<fullHist.size();++i) fullHist[i]+=o.fullHist[i];
     for (size_t i=0;i<roundsHist.size();++i) roundsHist[i]+=o.roundsHist[i];
     for (size_t i=0;i<relicHist.size();++i) relicHist[i]+=o.relicHist[i];
+    for (size_t i=0;i<mainAllHist.size();++i) mainAllHist[i]+=o.mainAllHist[i];
+    for (size_t i=0;i<fullAllHist.size();++i) fullAllHist[i]+=o.fullAllHist[i];
+    for (size_t i=0;i<mainRelicSum.size() && i<o.mainRelicSum.size();++i) mainRelicSum[i]+=o.mainRelicSum[i];
+    for (size_t i=0;i<fullRelicSum.size() && i<o.fullRelicSum.size();++i) fullRelicSum[i]+=o.fullRelicSum[i];
     for (int i=0;i<5;++i) stops[i]+=o.stops[i];
+    for (size_t i=0;i<actionOpenH.size() && i<o.actionOpenH.size();++i) actionOpenH[i]+=o.actionOpenH[i];
+    for (size_t i=0;i<setFinalH.size() && i<o.setFinalH.size();++i) setFinalH[i]+=o.setFinalH[i];
+    for (size_t i=0;i<itemInvH.size() && i<o.itemInvH.size();++i) itemInvH[i]+=o.itemInvH[i];
   }
 };
 
 SimResult runSimulation(const PeriodData& period, const SimConfig& cfg) {
   Prepared prep = prepare(period, cfg);
+  auto startedAt = std::chrono::steady_clock::now();
   int B = max(0, cfg.budget);
   int trials = max(1, cfg.trials);
   unsigned hw = std::thread::hardware_concurrency();
   int workers = (int)max(1u, min(hw ? hw : 1u, 16u));
   if (trials < workers * 16) workers = max(1, trials / 16);
-  vector<Agg> locals; locals.reserve(workers); for (int i=0;i<workers;++i) locals.emplace_back(B);
+  vector<Agg> locals; locals.reserve(workers); for (int i=0;i<workers;++i) locals.emplace_back(B, prep.nItems, prep.nSets, prep.nActions);
   atomic<int> next{0};
   vector<thread> ths;
   for (int w=0; w<workers; ++w) {
@@ -439,18 +500,127 @@ SimResult runSimulation(const PeriodData& period, const SimConfig& cfg) {
     });
   }
   for (auto& t : ths) t.join();
-  Agg agg(B);
+  Agg agg(B, prep.nItems, prep.nSets, prep.nActions);
   for (auto& a : locals) agg.merge(a);
-  SimResult r; r.trials = trials; r.mainSuccess = (int)agg.mainSucc; r.fullSuccess = (int)agg.fullSucc;
+  SimResult r; r.trials = trials; r.budget = B;
+  r.mainSuccess = (int)agg.mainSucc; r.fullSuccess = (int)agg.fullSucc;
   r.mainRate = (double)agg.mainSucc / trials; r.fullRate = (double)agg.fullSucc / trials;
   r.mainP50 = quantileFromHist(agg.mainHist, .50); r.mainP90 = quantileFromHist(agg.mainHist, .90); r.mainP95 = quantileFromHist(agg.mainHist, .95); r.mainP99 = quantileFromHist(agg.mainHist, .99);
   r.fullP50 = quantileFromHist(agg.fullHist, .50); r.fullP90 = quantileFromHist(agg.fullHist, .90); r.fullP95 = quantileFromHist(agg.fullHist, .95); r.fullP99 = quantileFromHist(agg.fullHist, .99);
+  // Unconditional quantiles: censored/failed trials stay at budget+1 (never dropped).
+  r.mainUncondP50 = quantileFromHist(agg.mainAllHist, .50); r.mainUncondP90 = quantileFromHist(agg.mainAllHist, .90); r.mainUncondP95 = quantileFromHist(agg.mainAllHist, .95); r.mainUncondP99 = quantileFromHist(agg.mainAllHist, .99);
+  r.fullUncondP50 = quantileFromHist(agg.fullAllHist, .50); r.fullUncondP90 = quantileFromHist(agg.fullAllHist, .90); r.fullUncondP95 = quantileFromHist(agg.fullAllHist, .95); r.fullUncondP99 = quantileFromHist(agg.fullAllHist, .99);
   r.roundsP50 = quantileFromHist(agg.roundsHist, .50); r.roundsP90 = quantileFromHist(agg.roundsHist, .90); r.roundsP95 = quantileFromHist(agg.roundsHist, .95); r.roundsP99 = quantileFromHist(agg.roundsHist, .99);
   r.relicsP50 = quantileFromHist(agg.relicHist, .50); r.relicsP90 = quantileFromHist(agg.relicHist, .90); r.relicsP95 = quantileFromHist(agg.relicHist, .95); r.relicsP99 = quantileFromHist(agg.relicHist, .99);
-  const char* labels[5] = {"目标完成", "预算耗尽", "达到最大递归深度", "达到每套装补齐上限", "无可用遗物"};
-  for (int i=0;i<5;++i) if (agg.stops[i] > 0) r.stops.push_back({labels[i], (double)agg.stops[i] / trials});
+  const char* labels[5] = {"目标完成", "预算耗尽", "达到最大递归深度", "达到每套装补齐上限", "无可行遗物"};
+  r.stops.clear(); r.stopCounts.assign(5, 0);
+  for (int i=0;i<5;++i) {
+    r.stopCounts[i] = agg.stops[i];
+    r.stops.push_back({labels[i], (double)agg.stops[i] / trials});
+  }
   r.backfillEnabled = cfg.backfillEnabled; r.maxDepth = cfg.maxDepth; r.maxSets = cfg.maxSets;
   r.mainHist = agg.mainHist; r.fullHist = agg.fullHist; r.roundsHist = agg.roundsHist; r.relicHist = agg.relicHist;
+  r.mainAllHist = agg.mainAllHist; r.fullAllHist = agg.fullAllHist;
+  // 预算-遗物消耗曲线：b=0..B，累计成功 trial（完成轮数<=b）的 targetRelics 平均；无成功为 0。
+  r.mainRelicAvgCurve.assign(B + 1, 0.0); r.fullRelicAvgCurve.assign(B + 1, 0.0);
+  {
+    long long mainSum = 0, mainCnt = 0, fullSum = 0, fullCnt = 0;
+    for (int b = 0; b <= B; ++b) {
+      mainSum += agg.mainRelicSum[b]; mainCnt += agg.mainAllHist[b];
+      fullSum += agg.fullRelicSum[b]; fullCnt += agg.fullAllHist[b];
+      r.mainRelicAvgCurve[b] = mainCnt > 0 ? (double)mainSum / (double)mainCnt : 0.0;
+      r.fullRelicAvgCurve[b] = fullCnt > 0 ? (double)fullSum / (double)fullCnt : 0.0;
+    }
+  }
+  r.elapsedSeconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - startedAt).count();
+
+  // ---- 分位明细（最近秩法；q[0..3] = P50/P90/P95/P99）----
+  {
+    static const char* RARITY_LABELS[3] = {"常见", "罕见", "稀有"};
+    // 6 种组队构成：MIX_LABELS 与原 Web 报告明细的 mix_label 文案一致（光辉/完好/无瑕 + ×数量，垃圾位标「（垃圾）」）；
+    // TEAM_LABELS 为原 UI 下拉的 6 种组队文案。
+    static const char* MIX_LABELS[6] = {"光辉 ×4", "光辉 ×2 + 完好 ×2", "光辉 ×2 + 完好（垃圾） ×2", "无瑕 ×4", "完好 ×4", "完好 ×2 + 完好（垃圾） ×2"};
+    static const char* TEAM_LABELS[6] = {"4 光辉", "2 光辉 2 完整", "2 光辉 2 垃圾", "4 无瑕", "4 完整", "2 完整 2 垃圾"};
+    const double dqs[4] = {0.50, 0.90, 0.95, 0.99};
+    const int S = agg.S;
+    // 行内 >0 桶之和（0 桶计数另行给出）
+    auto sumRow = [&](const int* row) -> long long { long long t = 0; for (int v = 1; v < S; ++v) t += row[v]; return t; };
+    // 最近秩法分位：total = zeroCount + Σ(row[1..])；total==0 输出 -1
+    auto fillQ4 = [&](const int* row, long long zeroCount, int* out) {
+      long long total = zeroCount + sumRow(row);
+      if (total <= 0) { out[0] = out[1] = out[2] = out[3] = -1; return; }
+      for (int k = 0; k < 4; ++k) {
+        long long rank = (long long)ceil(dqs[k] * (double)total - 1e-9); if (rank < 1) rank = 1;
+        if (zeroCount >= rank) { out[k] = 0; continue; }
+        long long acc = zeroCount; int res = S - 1;
+        for (int v = 1; v < S; ++v) { acc += row[v]; if (acc >= rank) { res = v; break; } }
+        out[k] = res;
+      }
+    };
+
+    // 目标部件集合 = 主目标部件 ∪ 副目标套装部件（对应 Python report 的 goal_item_ids）
+    vector<char> goalItem(prep.nItems, 0);
+    for (int i : prep.mainRequired) if (i >= 0 && i < prep.nItems) goalItem[i] = 1;
+    for (int i = 0; i < prep.nItems; ++i) if (prep.sideGoalItems[i]) goalItem[i] = 1;
+
+    // 1) 遗物使用：每条 (遗物, 目标稀有度) 一行；仅输出被使用过的行（与 Python 报告 rows 一致）
+    r.relicUsage.clear();
+    for (int ri = 0; ri < prep.nRelics; ++ri) {
+      const RelicData& rel = period.relics[ri];
+      for (int tr = 0; tr < 3; ++tr) {
+        int a = ri * 3 + tr;
+        int opens[4]; fillQ4(&agg.actionOpenH[(size_t)a * S], 0, opens); // action 行不记 0
+        if (opens[0] < 0) continue; // 该 action 从未被使用：无记录
+        RelicUsageQ rq;
+        rq.action = a; rq.relic = ri; rq.targetRarity = tr;
+        rq.relicName = rel.name;
+        rq.targetRarityLabel = RARITY_LABELS[tr];
+        int compId = cfg.team[tr]; if (compId < 0 || compId > 5) compId = 0;
+        rq.mixLabel = MIX_LABELS[compId];
+        rq.teamLabel = TEAM_LABELS[compId];
+        // 该稀有度掉落池中属于目标/副目标套装的部件；若没有则退化到非垃圾部件（与 Python report 一致）
+        for (int it : rel.drops[tr]) if (it >= 0 && it < prep.nItems && goalItem[it]) rq.targetItemNames.push_back(period.items[it].name);
+        if (rq.targetItemNames.empty()) for (int it : rel.drops[tr]) if (it >= 0 && it < prep.nItems && !prep.junkItems[it]) rq.targetItemNames.push_back(period.items[it].name);
+        int slots = prep.actionTargetSlots[a];
+        for (int k = 0; k < 4; ++k) {
+          rq.opens[k] = opens[k];
+          rq.targetRelics[k] = opens[k] >= 0 ? opens[k] * slots : -1;
+        }
+        r.relicUsage.push_back(std::move(rq));
+      }
+    }
+
+    // 2) 套装 / 部件（全部套装，含未获得的套装；0 桶计数 = trialCount - Σ）
+    r.setDetails.clear();
+    for (int s = 0; s < prep.nSets; ++s) {
+      SetQ sq;
+      sq.set = s; sq.name = period.sets[s].name;
+      sq.isMain = prep.isMainSet[s] != 0;
+      sq.isSideGoal = prep.sideGoalSet[s] != 0;
+      sq.target = sq.isMain ? prep.mainTargets[s] : 0;
+      { const int* row = &agg.setFinalH[(size_t)s * S]; fillQ4(row, agg.trialCount - sumRow(row), sq.finalSets); }
+      for (const auto& part : period.sets[s].parts) {
+        PartQ pq; pq.item = part.item;
+        if (part.item >= 0 && part.item < prep.nItems) {
+          pq.itemName = period.items[part.item].name;
+          const int* row = &agg.itemInvH[(size_t)part.item * S];
+          fillQ4(row, agg.trialCount - sumRow(row), pq.q);
+        }
+        sq.parts.push_back(std::move(pq));
+      }
+      r.setDetails.push_back(std::move(sq));
+    }
+
+    // 3) 全部物品库存分位（供“部件库存合计”/“副产物部件合计”使用）
+    r.itemInventory.clear(); r.itemInventory.reserve(prep.nItems);
+    for (int i = 0; i < prep.nItems; ++i) {
+      PartQ pq; pq.item = i; pq.itemName = period.items[i].name;
+      const int* row = &agg.itemInvH[(size_t)i * S];
+      fillQ4(row, agg.trialCount - sumRow(row), pq.q);
+      r.itemInventory.push_back(std::move(pq));
+    }
+  }
+
   ostringstream os;
   os.setf(ios::fixed); os << setprecision(1);
   os << "主目标成功率: " << (r.mainRate*100.0) << "%\n";
